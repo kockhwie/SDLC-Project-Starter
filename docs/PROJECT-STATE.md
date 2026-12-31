@@ -13,7 +13,7 @@
 ## Approved scope
 - One offline HTML file that works on phone and desktop.
 - Five phases, M1 to M5 (see `docs/decisions/DEC-001-five-phases.md`).
-- Role selection, search, team map, documents with templates, terms, small-project set.
+- Role selection, search, team map, documents with templates, terms, small-project set including HLD (see `docs/decisions/DEC-002-small-set.md`).
 - Replaces the earlier ten-stage, Gate 0-8 scope.
 
 ## Open items
@@ -22,4 +22,4 @@
 - `design-system/universal-sdlc-field-guide/MASTER.md` still describes the earlier colours and fonts.
 
 ## Next action
-- Review the guide and report problems.
+- Have two or three team members, including a newcomer, try the guide.
