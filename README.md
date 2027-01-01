@@ -1,25 +1,30 @@
 # SDLC Project Starter
 
-A lightweight, vendor-independent starter kit for AI-assisted software projects, with an offline **SDLC Field Guide** that shows each role its work, documents and approvals.
+A lightweight, vendor-independent starter kit for AI-assisted software projects, with a multi-page **Software Project Delivery Guide** that helps a team choose a work rhythm, cover the lifecycle and see each role's work.
 
 ## Screenshots
 
-![SDLC Field Guide: screenshot 1](docs/images/Screenshot-1.png)
+![Software Project Delivery Guide: screenshot 1](docs/images/Screenshot-1.png)
 
-![SDLC Field Guide: screenshot 2](docs/images/Screenshot-2.png)
+![Software Project Delivery Guide: screenshot 2](docs/images/Screenshot-2.png)
 
-## The Field Guide
+## The guide
 
-Download `index.html` and open it in a browser. It is a single file, works offline, and needs no install or build step.
+Clone or download the whole repository and open `index.html` in a browser. No install or build step is needed. Keep the folder structure, because the pages share files in `assets/`.
 
-- **Pick your roles:** PM/PO, BA, UI/UX, Tech Lead, Developer, DBA, QA, DevOps or Client
-- **See your work by phase:** inputs, tasks, documents, checks and approvals
-- **Team map:** who leads and who supports in each phase
-- **Document templates:** view them and download as Markdown
-- **Search and terms:** find roles, phases, document names and industry terms
-- **Small-project mode:** a shorter document set, on by default
+An internet connection is needed to load Bootstrap from jsDelivr.
 
-Your choices are saved in your browser. Role assignments, document owners and templates are suggested defaults, so adjust them to suit your team.
+| Page | What it covers |
+|---|---|
+| `index.html` | Overview |
+| `approach.html` | Questions that suggest a starting approach, with reasons and tradeoffs |
+| `phases.html` | The five phases |
+| `documents.html` | The small-project document set |
+| `roles-and-templates.html` | Tasks by role and phase, team map, Markdown templates, search and terms |
+| `discussions.html` | Decisions, arguments and open questions |
+| `releases.html` | Release notes |
+
+Small-project mode is on by default, and your role choices are saved in your browser. The approach suggestions, role assignments, document owners and templates are starting points, so adjust them to suit your team.
 
 ## Phases and milestones
 
@@ -43,7 +48,7 @@ Your choices are saved in your browser. Role assignments, document owners and te
 
 | Path | Purpose |
 |---|---|
-| `index.html` | The SDLC Field Guide |
+| `*.html`, `assets/` | The Software Project Delivery Guide |
 | `AGENTS.md` | Core instructions for AI agents |
 | `governance/PROJECT-PROTOCOL.md` | Lifecycle and decision rules |
 | `docs/PROJECT-STATE.md` | Handover record between sessions or agents |
@@ -51,11 +56,11 @@ Your choices are saved in your browser. Role assignments, document owners and te
 | `.agents/skills/` | Kickoff, discovery and change impact workflows |
 | `adapters/` | Notes for Codex, Antigravity and Visual Studio |
 
-`docs/PROJECT-STATE.md` and `docs/decisions/` currently describe the Field Guide itself. Reset them when you start your own project.
+`docs/PROJECT-STATE.md` and `docs/decisions/` currently describe the guide itself. Reset them when you start your own project.
 
 ## Keep it lightweight
 
-Create a document only when it supports a decision, implementation, testing or handover. Stages may iterate. The human Project Manager keeps authority over scope, material technical decisions and release approval.
+Create a document only when it supports a decision, implementation, testing or handover. Phases may repeat. The human Project Manager keeps authority over scope, material technical decisions and release approval.
 
 ## License
 
