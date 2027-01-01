@@ -1,6 +1,6 @@
 # Universal Project Protocol
 
-**Owner:** Project Manager. Matches `universal-sdlc-field-guide.html`.
+**Owner:** Project Manager. The dashboard explains this protocol; the protocol remains the source for lifecycle milestones and approval rules.
 
 ## Principles
 1. Understand the problem before choosing a solution.
