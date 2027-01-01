@@ -19,12 +19,9 @@
 - Replaces the earlier ten-stage, Gate 0-8 scope.
 
 ## Open items
-- Test on the PM's own phone and PC browsers, including print.
-- Role assignments, document owners and templates are suggested defaults awaiting team review.
-- Test dashboard navigation and layout on phone and desktop; review with 2–3 team members including a newcomer.
+- Test navigation, layout and print on the PM's own phone and PC browsers.
+- Review role assignments, document owners and templates with 2–3 team members, including a newcomer. They are suggested defaults until then.
 - Decide whether to keep the CDN dependency or bundle Bootstrap locally to restore offline use.
-- Review the role assignments and document templates with 2–3 team members including a newcomer.
-- `design-system/universal-sdlc-field-guide/MASTER.md` still describes the earlier colours and fonts.
 
 ## Next action
 - Have two or three team members, including a newcomer, try the dashboard and record confusing recommendations or missing work.
