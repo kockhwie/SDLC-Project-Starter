@@ -458,28 +458,6 @@
         scroll-behavior: auto;
     }
 }
-:root {
-    --phase-1: #176b87;
-    --phase-1-soft: #e8f3f7;
-    --phase-1-line: #a9cbd8;
-    --phase-1-ink: #164f64;
-    --phase-2: #704b98;
-    --phase-2-soft: #f1ebf7;
-    --phase-2-line: #cdbbdf;
-    --phase-2-ink: #50336f;
-    --phase-3: #4258a5;
-    --phase-3-soft: #edf0fa;
-    --phase-3-line: #b8c2e1;
-    --phase-3-ink: #34467f;
-    --phase-4: #95570c;
-    --phase-4-soft: #fbf1e3;
-    --phase-4-line: #e0c59f;
-    --phase-4-ink: #754408;
-    --phase-5: #147363;
-    --phase-5-soft: #e7f3ef;
-    --phase-5-line: #afd1c7;
-    --phase-5-ink: #105a4e;
-}
  
 .role-dock-edit {
     display: flex !important;

@@ -281,7 +281,7 @@ a:hover {
     height: 100%;
 }
 .phase-card .phase-number {
-    font: 700 2rem Georgia, serif;
+    font: 700 1.75rem Georgia, serif;
     color: var(--accent);
 }
 .phase-card h2 {
@@ -563,4 +563,198 @@ h1,
         font-size: 1.1rem;
         margin-bottom: 1rem;
     }
+}
+
+/* One set of spacing and corner rules for all pages */
+:root {
+    --radius: 0.5rem;
+    --pad: 1.25rem;
+    --gap: 2rem;
+}
+
+/* Same top spacing and title size */
+body .page-heading,
+body .hero {
+    padding: var(--pad) 0;
+    margin-bottom: var(--pad) !important;
+}
+body .page-heading h1,
+body .hero h1 {
+    font-size: clamp(2rem, 8vw, 2.5rem);
+    line-height: 1.12;
+    margin-bottom: 0.5rem;
+}
+body .page-heading .lead,
+body .hero .lead {
+    font-size: 1.05rem;
+    line-height: 1.55;
+}
+body .role-guide {
+    padding-top: 0;
+}
+body main:not(.role-guide) {
+    padding-bottom: var(--gap);
+}
+body main .content-section {
+    margin: var(--gap) 0;
+}
+body main .mb-5 {
+    margin-bottom: var(--gap) !important;
+}
+
+/* Same corners */
+body
+    :is(
+        .info-card,
+        .panel,
+        .phase-card,
+        .decision-card,
+        .content-panel,
+        .notice,
+        .result-box,
+        .callout,
+        .closing-band,
+        .role-chooser,
+        .guide-controls,
+        .guide-section,
+        .phase-summary,
+        .gate-card,
+        .table-responsive,
+        #modal,
+        #mb
+    ),
+body .work-grid article {
+    border-radius: var(--radius);
+}
+body :is(.btn, .form-select, .form-control, .form-check, .brand-mark),
+body .phase-strip a,
+body :is(.role-pills, .phase-map, .view-tabs, .role-dock, .phase-dock) button {
+    border-radius: var(--radius);
+}
+
+/* Same inner padding */
+body
+    :is(
+        .info-card,
+        .panel,
+        .phase-card,
+        .decision-card,
+        .content-panel,
+        .notice,
+        .result-box,
+        .callout,
+        .closing-band,
+        .role-chooser,
+        .guide-controls,
+        .guide-section,
+        .phase-summary,
+        .gate-card
+    ),
+body .work-grid article {
+    padding: var(--pad);
+}
+
+/* Phase colours: change them here only */
+:root {
+    --phase-1: #176b87;
+    --phase-1-soft: #e8f3f7;
+    --phase-1-line: #a9cbd8;
+    --phase-1-ink: #164f64;
+    --phase-2: #704b98;
+    --phase-2-soft: #f1ebf7;
+    --phase-2-line: #cdbbdf;
+    --phase-2-ink: #50336f;
+    --phase-3: #4258a5;
+    --phase-3-soft: #edf0fa;
+    --phase-3-line: #b8c2e1;
+    --phase-3-ink: #34467f;
+    --phase-4: #95570c;
+    --phase-4-soft: #fbf1e3;
+    --phase-4-line: #e0c59f;
+    --phase-4-ink: #754408;
+    --phase-5: #147363;
+    --phase-5-soft: #e7f3ef;
+    --phase-5-line: #afd1c7;
+    --phase-5-ink: #105a4e;
+}
+
+/* Overview phase buttons */
+.phase-strip a:nth-child(1) {
+    --c: var(--phase-1);
+    --bg: var(--phase-1-soft);
+    --bd: var(--phase-1-line);
+    --tx: var(--phase-1-ink);
+}
+.phase-strip a:nth-child(2) {
+    --c: var(--phase-2);
+    --bg: var(--phase-2-soft);
+    --bd: var(--phase-2-line);
+    --tx: var(--phase-2-ink);
+}
+.phase-strip a:nth-child(3) {
+    --c: var(--phase-3);
+    --bg: var(--phase-3-soft);
+    --bd: var(--phase-3-line);
+    --tx: var(--phase-3-ink);
+}
+.phase-strip a:nth-child(4) {
+    --c: var(--phase-4);
+    --bg: var(--phase-4-soft);
+    --bd: var(--phase-4-line);
+    --tx: var(--phase-4-ink);
+}
+.phase-strip a:nth-child(5) {
+    --c: var(--phase-5);
+    --bg: var(--phase-5-soft);
+    --bd: var(--phase-5-line);
+    --tx: var(--phase-5-ink);
+}
+.phase-strip a {
+    background: var(--bg);
+    border-color: var(--bd);
+    color: var(--tx);
+}
+.phase-strip a:hover {
+    background: var(--c);
+    border-color: var(--c);
+    color: #fff;
+}
+/* Phase cards on phases.html, using the shared phase colours */
+#understand {
+    --c: var(--phase-1);
+    --bg: var(--phase-1-soft);
+    --bd: var(--phase-1-line);
+    --tx: var(--phase-1-ink);
+}
+#define {
+    --c: var(--phase-2);
+    --bg: var(--phase-2-soft);
+    --bd: var(--phase-2-line);
+    --tx: var(--phase-2-ink);
+}
+#design {
+    --c: var(--phase-3);
+    --bg: var(--phase-3-soft);
+    --bd: var(--phase-3-line);
+    --tx: var(--phase-3-ink);
+}
+#build {
+    --c: var(--phase-4);
+    --bg: var(--phase-4-soft);
+    --bd: var(--phase-4-line);
+    --tx: var(--phase-4-ink);
+}
+#release {
+    --c: var(--phase-5);
+    --bg: var(--phase-5-soft);
+    --bd: var(--phase-5-line);
+    --tx: var(--phase-5-ink);
+}
+:is(#understand, #define, #design, #build, #release) .phase-card {
+    background: var(--bg);
+    border-color: var(--bd);
+    border-left: 4px solid var(--c);
+}
+:is(#understand, #define, #design, #build, #release) :is(.phase-number, h2) {
+    color: var(--tx);
 }
