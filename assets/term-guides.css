@@ -1,6 +1,6 @@
 .term-hero{padding:2rem 0 1.5rem;border-bottom:1px solid var(--line);margin-bottom:1.5rem}
-.term-hero h1{max-width:22ch;font-size:clamp(2.2rem,5vw,3.7rem)}
-.term-hero .lead{max-width:68ch}
+.term-hero h1{font-size:clamp(2rem,8vw,2.5rem)}
+.term-hero .lead{font-size:1.05rem;line-height:1.55}
 .term-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
 .term-card{background:#fff;border:1px solid var(--line);padding:1.25rem;border-radius:.35rem}
 .term-card h2,.term-card h3{font-size:1.3rem}

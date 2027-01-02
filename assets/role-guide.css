@@ -844,7 +844,7 @@
 }
 /* Document view: phase-led, compact rows with ownership beside each template. */
 .guide-controls > .row { align-items: flex-start; }
-#vdocs > .guide-help { max-width: 72ch; margin-bottom: 1.25rem; }
+#vdocs > .guide-help { margin-bottom: 1.25rem; }
 .phase-document {
     margin: 0 0 1rem;
     padding: var(--pad);
