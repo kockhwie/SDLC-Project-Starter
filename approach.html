@@ -13,11 +13,12 @@
       <header class="page-heading">
         <p class="eyebrow">Choose a work rhythm</p>
         <h1>What approach might fit this project?</h1>
-        <p class="lead">Use these questions to make a starting recommendation. They don’t calculate a universally best method. Talk through the result with the people doing and approving the work.</p>
+        <p class="lead">Answer for the project you have, not the method you already prefer. The result names one practical starting approach, shows which answers led to it, and says what would change the recommendation.</p>
       </header>
       <div class="notice mb-4"><strong>Use judgment:</strong> requirements uncertainty, failure impact, team context and obligations interact. A project can combine techniques, but be explicit about who decides and what evidence is required.</div>
       <form id="approachForm" class="row g-3" aria-describedby="formHelp">
-        <p id="formHelp" class="text-secondary">Answer all six questions, picking the closest option. Check any guesses with your team.</p>
+        <p id="formHelp" class="text-secondary">The outcome says what you want to improve. The approach depends on how work arrives, whether value can ship in parts, user access, team capacity, risk and approval constraints. Use your best estimate; if user needs or Sprint capacity are unknown, choose “Not sure.”</p>
+        <div class="col-12"><label class="form-label" for="outcome">What user or business outcome should this project improve, and how will you recognize progress?</label><textarea class="form-control" id="outcome" rows="2" required placeholder="Example: reduce order entry time; compare task completion time before and after release"></textarea></div>
         <div class="col-md-6"><label class="form-label" for="uncertainty">How clear are the user needs and solution?</label><select class="form-select" id="uncertainty">
             <option value="unsure">Unsure / not explored</option>
             <option value="clear">Mostly clear and stable</option>
@@ -43,6 +44,18 @@
             <option value="available">We can get feedback and decisions frequently</option>
             <option value="some">We can schedule regular checkpoints</option>
             <option value="rare">They are rarely available</option>
+            <option value="unsure">Not sure; availability is not agreed yet</option>
+          </select></div>
+        <div class="col-md-6"><label class="form-label" for="cadence">Can the same cross-functional team protect a regular Sprint cadence?</label><select class="form-select" id="cadence">
+            <option value="yes">Yes, the team can focus through planned Sprints</option>
+            <option value="no">No, frequent interruptions make Sprint commitments unreliable</option>
+            <option value="unsure">Not sure; we haven’t checked capacity yet</option>
+          </select></div>
+        <div class="col-md-6"><label class="form-label" for="owner">Is one product decision-maker available to order work and answer questions?</label><select class="form-select" id="owner">
+            <option value="yes">Yes, one person has that authority</option>
+            <option value="shared">Decisions are shared or need coordination</option>
+            <option value="no">No one has that authority yet</option>
+            <option value="unsure">Not sure; decision ownership is not confirmed</option>
           </select></div>
         <div class="col-md-6"><label class="form-label" for="constraints">What must be controlled externally?</label><select class="form-select" id="constraints">
             <option value="flexible">Scope, sequence and release timing can adapt</option>
@@ -55,19 +68,23 @@
         <p class="eyebrow">Starting recommendation</p>
         <h2 id="resultTitle"></h2>
         <p id="resultSummary"></p>
+        <div class="content-panel recommendation-context"><p><strong>Your stated outcome:</strong> <span id="resultOutcome"></span></p><p id="resultOverlay" class="mb-0"></p></div>
         <div class="row g-3">
           <div class="col-md-6">
-            <h3>Why this may fit</h3>
+            <h3>Why this fits your answers</h3>
             <ul id="resultReasons"></ul>
+          </div>
+          <div class="col-md-6">
+            <h3>Set up before starting</h3>
+            <ul id="resultSetup"></ul>
           </div>
           <div class="col-md-6">
             <h3>Tradeoffs to manage</h3>
             <ul id="resultRisks"></ul>
           </div>
+          <div class="col-md-6"><h3>When to consider another approach</h3><p id="resultAlternative" class="mb-0"></p></div>
         </div>
-        <h3>Keep these practices in view</h3>
-        <ul id="resultPractices"></ul>
-        <p class="mb-0"><strong>Revisit the choice</strong> when user evidence, risks, delivery constraints or team capacity change.</p>
+        <p class="mt-4 mb-0"><strong>This is a starting choice, not a score.</strong> Revisit it when user evidence, risk, work arrival or team capacity changes.</p>
       </section>
       <section class="content-section" id="terms">
         <p class="eyebrow">Plain-language terms</p>
@@ -99,6 +116,12 @@
           </div>
           <div class="col-lg-6">
             <article class="decision-card">
+              <h3>Scrumban</h3>
+              <p>An informal name for a team’s mix of Scrum cadence and review practices with Kanban’s visible flow and WIP limits. Agree which practices you use; the label alone is not a complete method.</p>
+            </article>
+          </div>
+          <div class="col-lg-6">
+            <article class="decision-card">
               <h3>Lean</h3>
               <p>A management perspective focused on customer value, learning, flow, quality and reducing waste. It can inform many delivery setups.</p>
             </article>
@@ -109,8 +132,54 @@
               <p>Practices and shared responsibilities that connect development and operations, including automation, deployment, monitoring and learning from production.</p>
             </article>
           </div>
+          <div class="col-lg-6">
+            <article class="decision-card">
+              <h3>Waterfall / stage-gated delivery</h3>
+              <p>Plan work through explicit phases and approvals. It can fit coordinated cutovers or formal commitments; when needs are uncertain, add early prototypes and integration checks to expose problems sooner.</p>
+            </article>
+          </div>
         </div>
         <div class="content-panel mt-4"><strong>Hybrid is a description, not a recipe.</strong> Say which work is iterative, which commitments are controlled, who can make decisions, and how changes move through the team.</div>
+      </section>
+      <section class="content-section" id="method-fit">
+        <p class="eyebrow">Put the method into practice</p>
+        <h2>How Scrum and Kanban fit the five phases</h2>
+        <p>The phases describe the work the team must cover. Scrum and Kanban organize how that work moves. Neither replaces user discovery, design, testing, release preparation or the evidence your project needs.</p>
+        <div class="row g-3">
+          <div class="col-lg-6">
+            <article class="decision-card h-100">
+              <h3>Scrum</h3>
+              <p><strong>Consider it when:</strong> the team can work toward a regular Sprint Goal, a Product Owner can make priority decisions, and users can review increments.</p>
+              <h4>Before the first Sprint · M1 and M2</h4>
+              <ul>
+                <li>Agree the product goal, users and initial outcome.</li>
+                <li>Name the Product Owner and a cross-functional team with capacity to focus.</li>
+                <li>Order an initial Product Backlog. Detail the user journey and acceptance checks for near-term work; don’t try to specify every future item.</li>
+                <li>Agree a Definition of Done that includes the required UX, accessibility, security, testing and operational checks.</li>
+              </ul>
+              <h4>Each Sprint · work across M2 to M4</h4>
+              <p>Plan, design, build and verify a small increment, then review it with users and adapt the backlog. The M3 design work can recur for each slice; it doesn’t have to finish once for the whole project.</p>
+              <p class="mb-0"><strong>M5 still matters:</strong> use the project’s release approval and operational readiness checks. A team may release useful increments before its final go-live milestone.</p>
+            </article>
+          </div>
+          <div class="col-lg-6">
+            <article class="decision-card h-100">
+              <h3>Kanban</h3>
+              <p><strong>Consider it when:</strong> work arrives continuously, support and project work mix, or the team needs to manage changing intake without timeboxed Sprints.</p>
+              <h4>Set the flow · M1 and M2</h4>
+              <ul>
+                <li>Make the path from request through discovery, design, build, verification and release visible.</li>
+                <li>Set explicit policies for ready, done, priority and urgent work.</li>
+                <li>Limit work in progress so the team finishes work instead of starting more than it can review.</li>
+                <li>Keep user research, UX review, testing and release checks visible in the flow where they apply.</li>
+              </ul>
+              <h4>Keep improving the flow · all phases</h4>
+              <p>Pull work when capacity opens, review blocked and aging work, and adjust the policies with the team. Kanban has no required Sprint boundary; it still needs regular product and user feedback.</p>
+              <p class="mb-0"><strong>M5 still matters:</strong> define who approves go-live and how monitoring, support, rollback and recovery are confirmed.</p>
+            </article>
+          </div>
+        </div>
+        <div class="content-panel mt-4"><strong>Keep change control clear.</strong> After M2, a change to the client-approved scope still needs a client-approved Change Request before that changed work starts. Reordering or clarifying work inside the approved scope can follow the team’s normal backlog or flow policy. For a Scrum/Kanban mix, name the Sprint events you keep and the Kanban policies you use; “Scrumban” alone doesn’t define them.</div>
       </section>
       <section class="content-section">
         <p class="eyebrow">Further reading</p>
