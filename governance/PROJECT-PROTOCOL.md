@@ -15,7 +15,7 @@
 | Phase | Ends with | Evidence | Approver |
 |---|---|---|---|
 | 1. Understand | M1: Go or no-go | Problem, goal, budget range, risks | Client |
-| 2. Define | M2: Scope signed | SOW, SRS with acceptance criteria | Client |
+| 2. Define | M2: Scope signed | SOW, SRS (Software Requirements Specification) / FSD (Functional Specification Document) with acceptance criteria | Client |
 | 3. Design | M3: Ready to build | Screens, architecture decisions, data design | Tech Lead |
 | 4. Build | M4: Client acceptance | Test results, open defects, UAT results | Client |
 | 5. Release | M5: Go-live | Rollback and restore tested, support named | Client or named release owner |
@@ -23,7 +23,7 @@
 Never claim a milestone is approved without the approver's decision. Record combined or skipped milestones.
 
 ## Documents
-Small project set: Project Charter, SOW, SRS/FSD (business needs, rules, out of scope, acceptance criteria), HLD (including interfaces and module logic), Wireframes, ADR, ERD, Test Cases, UAT Sign-off, Change Request, Runbook. Also keep `docs/PROJECT-STATE.md`. Add others only when risk or the client requires them. Owners shown in the guide are suggestions.
+Small project set: Project Charter, SOW, SRS (Software Requirements Specification) / FSD (Functional Specification Document) (business needs, rules, out of scope, acceptance criteria), HLD (including interfaces and module logic), Wireframes, ADR, ERD, Test Cases, UAT Sign-off, Change Request, Runbook. Also keep `docs/PROJECT-STATE.md`. Add others only when risk or the client requires them. Owners shown in the guide are suggestions.
 
 ## AI autonomy
 AI may read, research, draft, test and do reversible work within approved scope. A person approves scope, behaviour, business rules, significant technology choices, data collection or retention, material security, legal or cost trade-offs, milestones and releases. AI presents a recommendation with alternatives and risks, and reports only tests it ran.

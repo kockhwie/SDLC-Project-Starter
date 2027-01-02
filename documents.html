@@ -6,6 +6,7 @@
     <title>Project documents · Project Delivery Guide</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link href="assets/guide.css" rel="stylesheet">
+    <link href="assets/document-library.css" rel="stylesheet">
   </head>
   <body><a class="skip-link" href="#main">Skip to content</a>
     <script src="assets/nav.js"></script>
@@ -15,8 +16,43 @@
         <h1>Keep the decisions people need.</h1>
         <p class="lead">The small-project set is a starting point. Combine documents when that keeps information usable; make an item optional only when it is not relevant, and record why when the omission affects a risk or commitment.</p>
       </header>
-      <div class="notice mb-4"><strong>Small mode isn’t “no documentation.”</strong> It means put essential information in a compact set. Do not hide requirements, user flows or acceptance inside a brief feature list.</div>
-      <h2 class="mb-3">Small-project set</h2>
+      <div class="notice mb-4"><strong>Small mode is compact documentation, not no documentation.</strong> Keep requirements, user paths and acceptance explicit. In <a href="roles-and-templates.html">Roles &amp; templates</a>, document links open templates; Draft marks a working input, New and Update mark outputs, and M1–M5 badges jump to phases.</div>
+      <section class="content-section document-library" aria-labelledby="library-title">
+        <div class="library-heading">
+          <div>
+            <h2 id="library-title">Find a document</h2>
+            <p>Browse the small-project set or all current templates, then narrow the list by phase or name. Phase shows where a document first appears; the role guide shows later updates. Full-set extras are added when the project needs them.</p>
+          </div>
+          <a href="roles-and-templates.html">Templates and role guidance</a>
+        </div>
+        <div class="library-controls">
+          <fieldset class="library-set">
+            <legend>Document set</legend>
+            <div class="library-set-options" role="group" aria-label="Choose document set">
+              <button type="button" data-doc-set="small" aria-pressed="true">Small project</button>
+              <button type="button" data-doc-set="full" aria-pressed="false">Full set</button>
+            </div>
+          </fieldset>
+          <div class="library-search">
+            <label for="document-search">Search documents</label>
+            <input id="document-search" type="search" placeholder="Name or purpose" autocomplete="off">
+          </div>
+        </div>
+        <div class="library-phase-wrap">
+          <span class="library-label">Phase</span>
+          <div class="library-phases" role="group" aria-label="Filter by phase">
+            <button type="button" data-doc-phase="0" aria-pressed="true">All phases</button>
+            <button type="button" data-doc-phase="1" aria-pressed="false">M1 · Understand</button>
+            <button type="button" data-doc-phase="2" aria-pressed="false">M2 · Define</button>
+            <button type="button" data-doc-phase="3" aria-pressed="false">M3 · Design</button>
+            <button type="button" data-doc-phase="4" aria-pressed="false">M4 · Build</button>
+            <button type="button" data-doc-phase="5" aria-pressed="false">M5 · Release</button>
+          </div>
+        </div>
+        <p id="document-count" class="library-count" aria-live="polite"></p>
+        <div id="document-results" class="document-index"></div>
+      </section>
+      <h2 class="mb-3">Minimum content for the small-project set</h2>
       <div class="table-responsive">
         <table class="table guide-table">
           <thead>
@@ -38,7 +74,7 @@
               <td>Scope in/out, deliverables, schedule, price/terms, acceptance and approval</td>
             </tr>
             <tr>
-              <th scope="row">SRS / FSD</th>
+              <th scope="row">SRS (Software Requirements Specification) / FSD (Functional Specification Document)</th>
               <td>What the system should do</td>
               <td>Users, user journeys, behavior, business rules, out of scope, non-functional needs and acceptance criteria</td>
             </tr>
@@ -112,12 +148,13 @@
       <section class="content-section">
         <h2>Keep change control usable</h2>
         <p>After M2, a change to the client-approved scope needs a client-approved Change Request before work starts, as the project protocol requires. The team should still distinguish a scope change from clarifying a requirement or reordering work already inside the approved scope. Agree who can make those routine decisions so the process doesn’t block feedback.</p>
-        <div class="content-panel"><strong>Current role tasks and downloadable templates:</strong><a href="roles-and-templates.html">Open Roles &amp; templates</a>. The page shows each role's work and suggested ownership across the phases.</div>
+        <div class="content-panel"><strong>Related guide pages:</strong> See <a href="roles-and-templates.html">Roles &amp; templates</a> for role tasks and suggested document ownership, or <a href="phases.html">Five phases</a> for each phase's purpose, milestone and approval evidence.</div>
       </section>
     </main>
     <footer class="site-footer">
       <div class="container-xl d-flex flex-wrap justify-content-between gap-2"><span>Software Project Delivery Guide</span><a href="releases.html">Build notes</a></div>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="assets/document-library.js"></script>
   </body>
 </html>

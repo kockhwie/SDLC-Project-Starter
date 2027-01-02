@@ -23,7 +23,7 @@
         <div class="role-pills" id="roles"></div>
       </details>
       <div class="guide-controls">
-        <div class="row g-3 align-items-center">
+        <div class="row g-3 align-items-start">
           <div class="col-lg-5"><label class="form-check"><input type="checkbox" id="small" class="form-check-input"><span class="form-check-label"><strong>Small project set</strong> · show the short document set</span></label>
             <div class="search-hint mt-2">Other documents are folded into the included set or hidden. Turn this off when integrations, data migration or regulation need separate records.</div>
           </div>
@@ -39,6 +39,7 @@
       <section id="vwork">
         <div id="next" class="phase-summary"></div>
         <div id="work" class="work-grid"></div>
+        <br />
         <div id="gate"></div>
       </section>
       <section id="vteam" class="guide-section">
@@ -58,7 +59,7 @@
         <div id="terms" class="term-list"></div>
       </section>
     </main>
-    <nav id="dock" class="role-dock" aria-label="Quick role and phase navigation"><button type="button" class="role-dock-label role-dock-edit" data-edit>Switch role · your selected roles <span>Change</span></button>
+    <nav id="dock" class="role-dock" aria-label="Quick role and phase navigation"><button type="button" class="role-dock-label role-dock-edit" data-edit>Selected roles · tap one to view tasks <span>Edit</span></button>
       <div id="droles" class="role-dock-row"></div>
       <div class="phase-dock">
         <p class="role-dock-label">Show phase</p>
@@ -89,9 +90,9 @@
         ]],
         ["BA", "Business Analyst", [
           ["L", "Client request", "Interview users, map the current process", "As-Is Process Map", "", "Confirm findings with users"],
-          ["L", "As-Is Process Map", "Define requirements and rules", "BRD (Business Requirements);SRS / FSD (Functional Spec);RTM (Requirements Traceability Matrix)", "", "Requirements are correct"],
+          ["L", "As-Is Process Map", "Define requirements and rules", "BRD (Business Requirements);SRS / FSD;RTM (Requirements Traceability Matrix)", "", "Requirements are correct"],
           ["S", "BRD, SRS", "Explain rules to designers and developers", "Data Dictionary", "SRS / FSD;RTM", "Review screens against rules"],
-          ["S", "SRS, demos", "Answer questions, prepare UAT", "UAT Scenarios", "SRS / FSD;RTM;CR (Change Request)", "Review behaviour"],
+          ["S", "SRS, demos", "Answer questions, Spec Refinement, prepare UAT", "UAT Scenarios", "SRS / FSD;RTM;CR (Change Request)", "Review behaviour"],
           ["S", "UAT Sign-off", "Help users adopt, collect feedback", "User Manual", "RTM", "None"]
         ]],
         ["UX", "UI/UX and Front-end Designer", [
@@ -103,7 +104,7 @@
         ]],
         ["TL", "Tech Lead / Architect", [
           ["S", "Client request, existing systems", "Check feasibility", "Feasibility Study", "", "Confirm it can be built"],
-          ["S", "BRD", "Estimate, set non-functional requirements", "Estimate", "SRS / FSD;Risk Register", "Scope is feasible"],
+          ["S", "BRD, SRS drafts", "Estimate, set non-functional requirements", "Estimate", "SRS / FSD;Risk Register", "Scope is feasible"],
           ["L", "SRS, User Flow", "Choose architecture, stack, network, security; run design review (PDR)", "HLD (High Level Design);ADR (Architecture Decision Record);API Specification;Design Review Record (PDR)", "Risk Register", "No blocking design questions"],
           ["L", "HLD, LLD", "Split tasks, review code, manage technical debt", "", "HLD;ADR;API Specification", "Pull requests are reviewed"],
           ["S", "Test Summary Report", "Check deployment and rollback", "", "HLD", "Technical readiness"]
@@ -133,7 +134,7 @@
           ["S", "Existing setup", "Review hosting and network", "", "", "None"],
           ["S", "BRD", "Cost hosting, availability, backup", "", "Estimate", "None"],
           ["S", "HLD", "Plan environments, network, secrets, CI/CD", "Infrastructure Diagram", "HLD", "Operability review"],
-          ["S", "HLD, code repository", "Set up CI/CD, staging, monitoring", "Deployment Plan (with rollback);Runbook", "Infrastructure Diagram", "Environment ready"],
+          ["S", "HLD, code repository", "Set up CI/CD, staging, monitoring, Security, Access Guardrails", "Deployment Plan (with rollback);Runbook", "Infrastructure Diagram", "Environment ready"],
           ["L", "Deployment Plan, approved build", "Deploy, monitor, handle incidents", "Release Notes;Incident Report, if any", "Runbook", "Production health"]
         ]],
         ["CL", "Client / Business Owner", [
@@ -200,7 +201,7 @@
         "SOW": "SOW (Statement of Work)",
         "CR": "CR (Change Request)",
         "BRD": "BRD (Business Requirements Document)",
-        "SRS / FSD": "SRS / FSD (Software Requirements / Functional Specification)",
+        "SRS / FSD": "SRS (Software Requirements Specification) / FSD (Functional Specification Document)",
         "HLD": "HLD (High Level Design)",
         "LLD": "LLD (Low Level Design)",
         "ADR": "ADR (Architecture Decision Record)",
@@ -209,8 +210,8 @@
         "UAT Scenarios": "UAT (User Acceptance Testing) Scenarios"
       };
       const full = d => {
-        const k = key(d);
-        return FULL[k] ? FULL[k] + (d.includes(",") ? d.slice(d.indexOf(",")) : "") : d
+        const k = key(d), clean = d.replace(/,\s*if scope changes\s*$/i, "");
+        return FULL[k] ? FULL[k] + (clean.includes(",") ? clean.slice(clean.indexOf(",")) : "") : clean
       };
       const long = t => t.replace(/\b(SRS(?: \/ FSD)?|RTM|SOW|BRD|HLD|LLD|ADR|ERD)\b/g, m => FULL[m == "SRS" ? "SRS / FSD" : m] || m);
       const CORE = ["Project Charter", "SOW", "SRS / FSD", "HLD", "Wireframes", "ADR", "ERD", "Test Cases", "UAT Sign-off", "CR", "Runbook"],
@@ -241,16 +242,22 @@
       };
       const swap = t => s.small ? Object.entries(SUB).reduce((x, [a, b]) => x.split(a).join(b), t) : t;
       const inputs = (c) => [...new Set(swap(c[1]).split(", "))].filter(x => !(s.small && c[3].split(";").some(d => key(d) == x))).join(", ") || "Work from this phase";
+      const phaseOfDoc = d => {
+        let k = key(d);
+        if (k == "SRS" || k == "SRS drafts") k = "SRS / FSD";
+        return [0, 1, 2, 3, 4].find(i => R.some(r => r[2][i][3].split(";").some(x => key(x) == k)));
+      };
       const approve = (r, i) => {
         const m = r == "CL" ? ["M1: go or no-go", "M2: scope", "", "M4: acceptance", "M5: go-live"][i] : r == "TL" && i == 2 ? "M3: ready to build" : "";
         return [m, r == "CL" && i > 1 ? "Any Change Request" : ""].filter(x => x).join("; ") || "None"
       };
 
-      function doc(d) {
-        const k = key(d),
-          i = [0, 1, 2, 3, 4].find(i => R.some(r => r[2][i][3].split(";").some(x => key(x) == k)));
-        return `<div><button class="doc" data-doc="${k}">${full(d)}</button><span class="badge b${i}" aria-label="${P[i][1].split(":")[0]} ${P[i][0]}">${P[i][1].split(":")[0]}</span>${OPT.includes(k)?' <span class="badge">Optional</span>':""}</div>`
+      function doc(d, status = "") {
+        const k = key(d), i = phaseOfDoc(d), phase = i === undefined ? "" : phaseLink(i);
+        const state = status ? `<span class="badge doc-status ${status.toLowerCase()}" aria-label="${status} document">${status}</span>` : "";
+        return `<div class="doc-link-row">${state}<button class="doc" data-doc="${k}">${full(d)}</button>${phase}${OPT.includes(k)?' <span class="badge">Optional</span>':""}</div>`
       }
+      const phaseLink = i => `<button type="button" class="badge phase-link b${i}" data-phase-target="${i}" aria-label="Show ${P[i][1].split(":")[0]} ${P[i][0]} phase">${P[i][1].split(":")[0]}</button>`;
       const HINT = {
         "Scope in": "List each feature the price covers.",
         "Scope out": "Name what people might assume is included but is not.",
@@ -279,6 +286,7 @@
       document.addEventListener("click", e => {
         const t = e.target.closest("[data-doc]");
         if (t) {
+          e.preventDefault();
           const k = t.dataset.doc;
           $("mt").textContent = FULL[k] || k;
           $("mb").textContent = tpl(k);
@@ -344,11 +352,11 @@
         for (const v of ["work", "team", "docs", "terms"]) $("v" + v).hidden = v != view;
         document.querySelectorAll("[data-v]").forEach(x => x.classList.toggle("on", x.dataset.v == view));
         if (!s.r.includes(s.cur)) s.cur = s.r[0];
-        $("droles").innerHTML = mine.map(r => `<button data-u="${r[0]}" class="${r[0]==s.cur?"on":""}">${r[0]}${s.open<5?(r[2][s.open][0]=="L"?" · Lead":" · Support"):""}</button>`).join("") + '<button data-edit>+ Roles</button>';
+        $("droles").innerHTML = mine.map(r => `<button type="button" data-u="${r[0]}" aria-label="View ${r[1]} tasks" aria-pressed="${r[0]==s.cur}" title="View ${r[1]} tasks" class="${r[0]==s.cur?"on":""}">${r[0]}</button>`).join("") + '<button type="button" data-edit>+ Roles</button>';
         $("dphases").innerHTML = P.map((p, i) => `<button type="button" data-p="${i}" aria-label="${p[1].split(":")[0]} ${p[0]}" class="phase-${i+1} ${i==s.open?"on":""}">${p[1].split(":")[0]}</button>`).join("") + `<button type="button" data-p="5" aria-label="All phases" class="phase-all ${s.open==5?"on":""}">All</button>`;
         $("work").classList.toggle("one", !q);
-        $("next").innerHTML = q ? "Search results from all roles and phases." : s.open == 5 ? "<b>All 5 phases</b>" : `<b>Phase ${s.open+1} of 5: ${P[s.open][0]}</b><br><small>Ends with ${P[s.open][1]}. Approves: ${P[s.open][2]}.<br>${s.open<4?"Next phase: "+P[s.open+1][0]:"Last phase"}.</small>`;
-        $("matrix").innerHTML = "<tr><th>Role</th>" + P.map(p => `<th scope="col">${p[0]}</th>`).join("") + "</tr>" + R.map(r => `<tr><th scope="row" class="${r[0]==s.cur?"me":""}">${r[1]}</th>` + r[2].map((c, i) => `<td class="${c[0]}${r[0]==s.cur&&i==s.open?" at":""}" data-c="${r[0]},${i}" tabindex="0"><span class="matrix-mark ${c[0]}" aria-label="${c[0]=="L"?"Lead":"Support"}">${c[0]=="L"?"Lead":"Support"}</span></td>`).join("") + "</tr>").join("");
+        $("next").innerHTML = q ? "Search results from all roles and phases." : s.open == 5 ? "<b>All 5 phases</b>" : `<b>${P[s.open][1].split(":")[0]} · ${P[s.open][0]}</b><br><small>Ends with ${P[s.open][1].split(":").slice(1).join(":").trim()}. Approves: ${P[s.open][2]}.<br>${s.open<4?"Next: "+P[s.open+1][1].split(":")[0]+" · "+P[s.open+1][0]:"Last phase"}.</small>`;
+        $("matrix").innerHTML = "<tr><th>Role</th>" + P.map(p => `<th scope="col">${p[1].split(":")[0]} · ${p[0]}</th>`).join("") + "</tr>" + R.map(r => `<tr><th scope="row" class="${r[0]==s.cur?"me":""}">${r[1]}</th>` + r[2].map((c, i) => `<td class="${c[0]}${r[0]==s.cur&&i==s.open?" at":""}" data-c="${r[0]},${i}" tabindex="0"><span class="matrix-mark ${c[0]}" aria-label="${c[0]=="L"?"Lead":"Support"}">${c[0]=="L"?"Lead":"Support"}</span></td>`).join("") + "</tr>").join("");
         let out = "";
         for (let i = 0; i < 5; i++) {
           if (!q && s.open !== 5 && s.open !== i) continue;
@@ -356,8 +364,28 @@
           if (!q && s.open == 5 && list.length) out += `<h2 class="ph phase-${i+1}">${P[i][1].split(":")[0]} · ${P[i][0]}</h2>`;
           for (const r of list) {
             const c = r[2][i];
-            if (q && ![r[1], P[i].join(" "), ...c.slice(1)].join(" ").toLowerCase().includes(q)) continue;
-            out += `<article class="phase-card phase-${i+1} ${r[0]==s.cur?"cur":""}"><h3>${r[1]}<br><small class="${c[0]}">${c[0]=="L"?"Lead":"Support"}</small><small>${q?P[i][0]:""}</small></h3><dl>` + ["Input", "What you do", "New documents", "Update documents", "What you check", "What you approve"].map((l, k) => `<dt>${l}</dt><dd>${k==5?approve(r[0],i):k==2||k==3?(c[k+1]?c[k+1].split(";").filter(show).map(doc).join("")||"None in the small set":"None"):long(k==0?inputs(c):swap(c[k+1]))}</dd>`).join("") + "</dl></article>"
+                if (q && ![r[1], P[i].join(" "), ...c.slice(1)].join(" ").toLowerCase().includes(q)) continue;
+            const rank = ["Project Charter","SOW","SRS / FSD","HLD","Wireframes","ERD","ADR","Test Cases","UAT Sign-off","CR","Runbook"];
+            const pos = t => { t = t.replace(/^SRS( drafts)?$/, "SRS / FSD"); const i = rank.findIndex(k => t == k || t.startsWith(k + " ")); return i < 0 ? 99 : i; };
+            const ul = items => items.length ? `<ul>${items.map(x => `<li>${x}</li>`).join("")}</ul>` : "None";
+            const docs = k => c[k] ? c[k].split(";").filter(show) : [];
+            const ins = inputs(c).split(", ").sort((a, b) => pos(a) - pos(b))
+            .map(t => {
+              const draft = i === 1 && /^SRS(?: drafts)?$/i.test(t.trim()), documentName = draft ? "SRS / FSD" : t;
+              const documentKey = key(documentName), phase = phaseOfDoc(documentName), label = long(documentName[0].toUpperCase() + documentName.slice(1));
+              const link = M[documentKey] ? `<a class="doc" href="#document-template" data-doc="${documentKey}">${label}</a>` : label;
+              const draftBadge = draft ? `<span class="badge doc-status draft" aria-label="Draft document">Draft</span>` : "";
+              return phase === undefined ? link : `<span class="input-doc-row">${draftBadge}${link}${phaseLink(phase)}</span>`
+            });
+            const outs = [...new Set([...docs(3), ...docs(4)])]
+            .sort((a, b) => pos(key(a)) - pos(key(b)))
+            .map(d => doc(d, phaseOfDoc(d) === i ? "New" : "Update"));
+            const sec = (label, html) => `<dt>${label}</dt><dd>${html}</dd>`;
+            const chk = long(swap(c[5])), ap = approve(r[0], i);
+            out += `<article class="phase-card phase-${i+1}"><h3><span class="role-title">${r[1]}</span><small class="role-badge ${c[0]}">${c[0]=="L"?"Lead":"Support"}</small>${q?`<small>${P[i][0]}</small>`:""}</h3><dl>`
+            + sec("Activities", long(swap(c[2]))) + sec("Inputs", ul(ins)) + sec("Outputs", ul(outs))
+            + (chk && chk != "None" ? sec("Checks", chk) : "") + (ap != "None" ? sec("Approvals", ap) : "")
+            + `</dl></article>`;
           }
         }
         $("work").innerHTML = out || (q ? `<p>No work items match “${esc(q)}”.</p>` : "<p>Pick at least one role.</p>");
@@ -387,8 +415,8 @@
                 if (x) return x.by[0]
               }
             };
-          const table = (all, rows = all.filter(x => show(x[1]))) => rows.length ? `<table class="dt"><tr><th>Document</th><th>Who</th></tr>${rows.map(([k,d,by])=>{const o=owner(k),others=[...new Set(by)].filter(x=>x!=o);return`<tr><td>${doc(d)}</td><td><b>Suggested owner:</b> ${o}${others.length?"<br><b>Also edits:</b> "+others.join(", "):""}</td></tr>`}).join("")}</table>` : "<p>None</p>";
-          return `<article class="phase-document phase-${i+1}"><h3>${p[1].split(":")[0]} · ${p[0]}</h3><h4>New documents</h4>${table([...made].map(([k,v])=>[k,v.d,[...v.by,...(upd.get(k)?.by||[])]]))}<h4>Update documents</h4>${table([...upd].filter(([k])=>!made.has(k)).map(([k,v])=>[k,v.d,v.by]))}</article>`
+          const docRows = (all, rows = all.filter(x => show(x[1]))) => rows.length ? `<ul class="doc-list">${rows.map(([k,d,by])=>{const o=owner(k),others=[...new Set(by)].filter(x=>x!=o);return`<li class="doc-row"><div class="doc-row-title">${doc(d)}</div><div class="doc-row-owners"><p><b>Suggested owner</b><span>${o||"Not assigned"}</span></p>${others.length?`<p><b>Also edits</b><span>${others.join(", ")}</span></p>`:""}</div></li>`}).join("")}</ul>` : `<p class="doc-empty">None</p>`;
+          return `<article class="phase-document phase-${i+1}"><h3><span class="phase-index">${p[1].split(":")[0]}</span><span>${p[0]}</span></h3><section class="phase-document-group"><h4>New documents</h4>${docRows([...made].map(([k,v])=>[k,v.d,[...v.by,...(upd.get(k)?.by||[])]]))}</section><section class="phase-document-group"><h4>Update documents</h4>${docRows([...upd].filter(([k])=>!made.has(k)).map(([k,v])=>[k,v.d,v.by]))}</section></article>`
         }).join("");
         const G = [
           ["A request and a named client contact", "Problem, goal, budget range and main risks", "Client", "Go: start Define. No-go: stop or investigate further"],
@@ -410,7 +438,7 @@
         $("terms").innerHTML = terms.join("") || "<p>No matching terms.</p>";
       }
       document.addEventListener("click", e => {
-        const t = e.target.closest("[data-r],[data-p],[data-c],[data-v],[data-u],[data-edit],[data-here]");
+        const t = e.target.closest("[data-r],[data-p],[data-c],[data-v],[data-u],[data-edit],[data-here],[data-phase-target]");
         if (!t) return;
         const d = t.dataset;
         if ("edit" in d) {
@@ -420,25 +448,30 @@
         }
         if (d.u) {
           s.cur = d.u;
+          s.v = "work";
           $("q").value = ""
         } else if (d.r) s.r = s.r.includes(d.r) ? s.r.filter(x => x != d.r) : [...s.r, d.r];
         else {
           $("q").value = "";
           if (d.v) s.v = d.v;
+          else if ("p" in d) s.open = Number(d.p);
+          else if ("phaseTarget" in d) {
+            s.v = "work";
+            s.open = Number(d.phaseTarget)
+          }
           else {
-            if (d.p) s.open = +d.p;
-            else {
-              s.v = "work";
-              const [r, i] = d.c.split(",");
-              if (!s.r.includes(r)) s.r = [...s.r, r];
-              s.cur = r;
-              s.open = +i
-            }
+            s.v = "work";
+            const [r, i] = d.c.split(",");
+            if (!s.r.includes(r)) s.r = [...s.r, r];
+            s.cur = r;
+            s.open = +i
           }
         }
         draw();
-        if (!d.r) {
-          if (innerWidth <= 700) $(s.v == "work" ? "next" : "v" + s.v).scrollIntoView();
+        if ("phaseTarget" in d) $("next").scrollIntoView({ block: "start", behavior: "smooth" });
+        else if ("p" in d) $("map").scrollIntoView({ block: "start", behavior: "smooth" });
+        else if (!d.r) {
+          if (innerWidth <= 700) (d.u ? document.querySelector("#work article.cur") : $(s.v == "work" ? "next" : "v" + s.v)).scrollIntoView({ block: "start" });
           else scrollTo(0, 0)
         }
         if (innerWidth <= 700 && !d.r) $("pick").open = false

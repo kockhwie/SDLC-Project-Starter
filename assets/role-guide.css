@@ -10,8 +10,8 @@
     border-radius: 0.35rem;
 }
 .role-chooser {
-    padding: 1rem 1.2rem;
-    border-top: 3px solid var(--accent);
+    padding: var(--pad);
+    border-top: 1px solid var(--line);
 }
 .role-chooser summary {
     font-weight: 700;
@@ -31,7 +31,6 @@
 .role-dock button,
 .phase-dock button {
     border: 1px solid #b8c6c7;
-    border-radius: 999px;
     background: #fff;
     color: var(--ink);
     padding: 0.45rem 0.85rem;
@@ -53,8 +52,8 @@
     color: #fff;
 }
 .guide-controls {
-    padding: 1rem;
-    margin: 1rem 0;
+    padding: var(--pad);
+    margin: var(--space-5) 0;
 }
 .guide-controls .form-check {
     padding: 0.45rem 0.5rem 0.45rem 2rem;
@@ -79,9 +78,10 @@
 .phase-map {
     display: grid;
     grid-template-columns: repeat(6, minmax(110px, 1fr));
-    gap: 0.5rem;
+    gap: var(--space-2);
     overflow-x: auto;
-    margin: 0 0 1rem;
+    margin: 0 0 var(--space-4);
+    scroll-margin-top: 5rem;
 }
 .phase-map button {
     text-align: left;
@@ -103,14 +103,14 @@
     color: var(--ink);
 }
 .guide-section {
-    padding: 1rem;
-    margin-bottom: 1rem;
+    padding: var(--pad);
+    margin-bottom: var(--space-5);
 }
 .phase-summary {
     background: var(--soft);
-    border-left: 4px solid var(--accent);
-    padding: 1rem 1.2rem;
-    margin-bottom: 1rem;
+    border: 1px solid var(--line);
+    padding: var(--pad);
+    margin-bottom: var(--space-4);
 }
 .phase-summary p {
     margin: 0.25rem 0 0;
@@ -118,7 +118,7 @@
 .work-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-    gap: 0.8rem;
+    gap: var(--space-4);
     align-items: start;
 }
 .work-grid article,
@@ -127,16 +127,38 @@
     background: #fff;
     border: 1px solid var(--line);
     border-radius: 0.35rem;
-    padding: 1rem;
+    padding: var(--pad);
     margin: 0;
 }
 .work-grid article.cur {
-    border-top: 3px solid var(--accent);
+    border-color: var(--accent);
+}
+#work article.cur {
+    scroll-margin-top: 5rem;
+}
+.phase-summary > b {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 1.15rem;
+    line-height: 1.25;
+}
+.phase-summary > small {
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+.gate-card h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.2rem;
+    line-height: 1.25;
+}
+.gate-card p {
+    margin: 0;
 }
 .work-grid h3 {
-    font-size: 1.2rem;
+    font-size: clamp(1.1rem, 1.25vw, 1.25rem);
     letter-spacing: -0.02em;
-    margin: 0 0 0.65rem;
+    line-height: 1.25;
+    margin: 0 0 0.75rem;
 }
 .work-grid h3 small {
     font: 600 0.78rem system-ui;
@@ -164,11 +186,64 @@
 .badge {
     display: inline-block;
     border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 0.05rem 0.55rem;
+    /*padding: 0.05rem 0.55rem;*/
     font-size: 0.72rem;
     color: #38515a;
     background: #f3f6f5;
+}
+.badge.doc-status {
+    color: #000000;
+    background: #fff;
+    border-color: #536a7d;
+    border-radius: .0rem;
+    padding: .08rem .28rem;
+    font-size: .72rem;
+    font-weight: 500;
+}
+.badge.doc-status.new {
+    color: #273849;
+    background: #fff;
+    border-color: #536a7d;
+}
+.badge.doc-status.update {
+    color: #273849;
+    background: #fff;
+    border-color: #536a7d;
+}
+.badge.doc-status.draft {
+    color: #273849;
+    background: #fff;
+    border-color: #536a7d;
+}
+.input-doc-row {
+    display: inline;
+}
+.input-doc-row .badge {
+    white-space: nowrap;
+    vertical-align: baseline;
+    margin-left: .35rem;
+}
+.input-doc-row .doc-status {
+    margin-left: 0;
+    margin-right: .35rem;
+}
+.input-doc-row .doc {
+    display: inline;
+    vertical-align: baseline;
+}
+.badge.phase-link {
+    appearance: none;
+    cursor: pointer;
+    font-size: .72rem;
+    font-weight: 700;
+    line-height: 1.2;
+    padding: .02rem .38rem;
+}
+.badge.phase-link:hover,
+.badge.phase-link:focus-visible {
+    filter: brightness(.88);
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
 }
 .L {
     color: #fff !important;
@@ -177,6 +252,34 @@
 .S {
     color: #19483f !important;
     background: #dceee8 !important;
+}
+.role-level {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 1.45rem;
+    padding: 0.12rem 0.55rem;
+    border: 1px solid transparent;
+    font: 700 0.72rem/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+}
+.role-level.L {
+    background: #147363 !important;
+    border-color: #147363;
+    color: #fff !important;
+}
+.role-level.S {
+    background: #e5f1ec !important;
+    border-color: #b8d2c9;
+    color: #19483f !important;
+}
+.work-grid h3 small.role-level {
+    font: 700 0.72rem/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.work-grid h3 small:not(.role-level) {
+    margin-left: 0.35rem;
+    color: var(--muted);
 }
 .work-grid h2.ph {
     grid-column: 1/-1;
@@ -265,6 +368,21 @@
     text-align: left;
     cursor: pointer;
 }
+.role-guide .doc {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    color: var(--accent-dark);
+    font: inherit;
+    line-height: inherit;
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    cursor: pointer;
+}
+.role-guide .doc:hover {
+    color: #094039;
+}
 .guide-section .doc:hover {
     color: #0c4e47;
 }
@@ -282,7 +400,7 @@
     color: var(--muted);
 }
 .gate-card {
-    border-left: 4px solid var(--gold);
+    border: 1px solid var(--line);
 }
 .role-dock {
     display: none;
@@ -326,6 +444,9 @@
     display: none !important;
 }
 @media (max-width: 760px) {
+    .role-chooser {
+        padding: var(--space-4);
+    }
     .role-guide {
         padding: 1rem 0.8rem 9rem;
     }
@@ -360,7 +481,7 @@
         font-size: 0.74rem;
     }
     .guide-controls {
-        padding: 0.8rem;
+        padding: var(--space-4);
     }
     .guide-controls .row > * {
         width: 100%;
@@ -368,8 +489,11 @@
     .work-grid {
         grid-template-columns: 1fr;
     }
+    .work-grid article {
+        padding: var(--space-4);
+    }
     .guide-section {
-        padding: 0.8rem;
+        padding: var(--space-4);
     }
     .guide-section h2 {
         font-size: 1.28rem;
@@ -443,6 +567,16 @@
         overflow-x: auto;
         scrollbar-width: thin;
     }
+#droles {
+    flex-wrap: wrap;
+    overflow: visible;
+}
+#droles button.on {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.18);
+}
     .role-dock button {
         white-space: nowrap;
         font-size: 0.77rem;
@@ -570,96 +704,95 @@
 .phase-summary.phase-1,
 .gate-card.phase-1 {
     background: var(--phase-1-soft);
-    border-left-color: var(--phase-1);
+    border-left-color: var(--line);
 }
 .phase-summary.phase-2,
 .gate-card.phase-2 {
     background: var(--phase-2-soft);
-    border-left-color: var(--phase-2);
+    border-left-color: var(--line);
 }
 .phase-summary.phase-3,
 .gate-card.phase-3 {
     background: var(--phase-3-soft);
-    border-left-color: var(--phase-3);
+    border-left-color: var(--line);
 }
 .phase-summary.phase-4,
 .gate-card.phase-4 {
     background: var(--phase-4-soft);
-    border-left-color: var(--phase-4);
+    border-left-color: var(--line);
 }
 .phase-summary.phase-5,
 .gate-card.phase-5 {
     background: var(--phase-5-soft);
-    border-left-color: var(--phase-5);
+    border-left-color: var(--line);
 }
 .work-grid article.phase-1,
 .phase-document.phase-1,
 .work-grid h2.phase-1 {
-    border-left-color: var(--phase-1);
+    border-left-color: var(--line);
 }
 .work-grid article.phase-2,
 .phase-document.phase-2,
 .work-grid h2.phase-2 {
-    border-left-color: var(--phase-2);
+    border-left-color: var(--line);
 }
 .work-grid article.phase-3,
 .phase-document.phase-3,
 .work-grid h2.phase-3 {
-    border-left-color: var(--phase-3);
+    border-left-color: var(--line);
 }
 .work-grid article.phase-4,
 .phase-document.phase-4,
 .work-grid h2.phase-4 {
-    border-left-color: var(--phase-4);
+    border-left-color: var(--line);
 }
 .work-grid article.phase-5,
 .phase-document.phase-5,
 .work-grid h2.phase-5 {
-    border-left-color: var(--phase-5);
+    border-left-color: var(--line);
 }
 .work-grid article.phase-card {
-    border-left-width: 4px;
+    border-left-width: 1px;
 }
 .phase-document {
-    border-left: 4px solid var(--phase-1);
-    padding-left: 1rem;
+    border-left: 1px solid var(--line);
 }
 .phase-document.phase-2 {
-    border-left-color: var(--phase-2);
+    border-left-color: var(--line);
 }
 .phase-document.phase-3 {
-    border-left-color: var(--phase-3);
+    border-left-color: var(--line);
 }
 .phase-document.phase-4 {
-    border-left-color: var(--phase-4);
+    border-left-color: var(--line);
 }
 .phase-document.phase-5 {
-    border-left-color: var(--phase-5);
+    border-left-color: var(--line);
 }
 .badge.b0 {
-    background: var(--phase-1-soft);
-    border-color: var(--phase-1-line);
-    color: var(--phase-1-ink);
+    background: var(--phase-1);
+    border-color: var(--phase-1);
+    color: #fff;
 }
 .badge.b1 {
-    background: var(--phase-2-soft);
-    border-color: var(--phase-2-line);
-    color: var(--phase-2-ink);
+    background: var(--phase-2);
+    border-color: var(--phase-2);
+    color: #fff;
 }
 .badge.b2 {
-    background: var(--phase-3-soft);
-    border-color: var(--phase-3-line);
-    color: var(--phase-3-ink);
+    background: var(--phase-3);
+    border-color: var(--phase-3);
+    color: #fff;
 }
 .badge.b3 {
-    background: var(--phase-4-soft);
-    border-color: var(--phase-4-line);
-    color: var(--phase-4-ink);
+    background: var(--phase-4);
+    border-color: var(--phase-4);
+    color: #fff;
 }
 .badge.b4 {
-    background: var(--phase-5-soft);
-    border-color: var(--phase-5-line);
-    color: var(--phase-5-ink);
+    background: var(--phase-5);
+    border-color: var(--phase-5);
+    color: #fff;
 }
 @media (max-width: 760px) {
     .phase-map button {
@@ -708,4 +841,111 @@
 .work-grid article.phase-5,
 .phase-document.phase-5 {
     background: var(--phase-5-soft);
+}
+/* Document view: phase-led, compact rows with ownership beside each template. */
+.guide-controls > .row { align-items: flex-start; }
+#vdocs > .guide-help { max-width: 72ch; margin-bottom: 1.25rem; }
+.phase-document {
+    margin: 0 0 1rem;
+    padding: var(--pad);
+    border: 1px solid var(--line);
+    border-radius: .45rem;
+    background: #fff;
+}
+.phase-document.phase-1,
+.phase-document.phase-2,
+.phase-document.phase-3,
+.phase-document.phase-4,
+.phase-document.phase-5 { background: #fff; }
+.phase-document.phase-1 .phase-index { color: var(--phase-1-ink); background: var(--phase-1-soft); }
+.phase-document.phase-2 .phase-index { color: var(--phase-2-ink); background: var(--phase-2-soft); }
+.phase-document.phase-3 .phase-index { color: var(--phase-3-ink); background: var(--phase-3-soft); }
+.phase-document.phase-4 .phase-index { color: var(--phase-4-ink); background: var(--phase-4-soft); }
+.phase-document.phase-5 .phase-index { color: var(--phase-5-ink); background: var(--phase-5-soft); }
+.phase-document h3 { display: flex; align-items: center; gap: .55rem; margin: 0 0 .85rem; font-size: 1.2rem; line-height: 1.25; font-weight: 700; }
+.phase-index { display: inline-flex; align-items: center; min-height: 1.65rem; padding: .12rem .5rem; border-radius: .3rem; font-size: .82rem; line-height: 1.2; }
+.phase-document-group + .phase-document-group { margin-top: .85rem; }
+.phase-document h4 { margin: 0 0 .35rem; padding-bottom: .35rem; border-bottom: 1px solid var(--line); color: var(--ink); font-size: .9rem; line-height: 1.35; font-weight: 700; letter-spacing: .01em; }
+.doc-list { list-style: none; padding: 0; margin: 0; }
+.doc-row { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(13rem, .85fr); align-items: start; gap: .75rem 1.5rem; padding: .65rem .1rem; border-bottom: 1px solid #e5ebea; }
+.doc-row:last-child { border-bottom: 0; }
+.doc-row-title { min-width: 0; line-height: 1.5; overflow-wrap: anywhere; }
+.doc-link-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: .3rem .4rem; }
+.doc-row-owners { display: grid; gap: .3rem; min-width: 0; }
+.doc-row-owners p { display: grid; grid-template-columns: 8.4rem minmax(0, 1fr); gap: .4rem; margin: 0; font-size: .9rem; line-height: 1.45; overflow-wrap: anywhere; }
+.doc-row-owners b { font-size: .77rem; color: var(--muted); }
+.doc-empty { margin: 0; padding: .25rem 0; color: var(--muted); font-size: .9rem; }
+@media (max-width: 760px) {
+    .phase-document { padding: var(--space-4); }
+    .phase-document h3 { margin-bottom: .7rem; font-size: 1.12rem; }
+    .doc-row { grid-template-columns: minmax(0, 1fr); gap: .3rem; padding: .6rem 0; }
+    .doc-row-owners { gap: .25rem; }
+    .doc-row-owners p { grid-template-columns: 1fr; gap: 0; font-size: .86rem; }
+    .doc-link-row { flex-direction: column; align-items: flex-start; gap: .2rem; }
+}
+@media (max-width: 380px) { .doc-row-owners p { grid-template-columns: 1fr; gap: 0; } }
+
+.work-grid .doc-link-row { display: block; }
+.work-grid .doc-link-row > * { vertical-align: baseline; }
+.work-grid .doc-link-row .doc-status { margin-right: .3rem; }
+.work-grid .doc + .badge { margin-left: .35rem; }
+.guide-section .doc + .badge { margin-left: .35rem; vertical-align: .08em; }
+
+
+/* Role cards */
+.work-grid h3 {
+    display: block;
+}
+.work-grid h3 small.role-badge {
+    display: inline-block;
+    white-space: nowrap;
+    vertical-align: baseline;
+    margin-left: 0.45rem;
+    padding: 0.08rem 0.28rem;
+    font-size: 0.72rem;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+.work-grid h3 small.role-badge.L {
+    color: #fff !important;
+    background: #273849 !important;
+    border: 1px solid #273849;
+}
+.work-grid h3 small.role-badge.S {
+    color: #fff !important;
+    background: #273849 !important;
+    border: 1px solid #273849;
+}
+.work-grid dt {
+    margin-top: 0.9rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--line);
+}
+.work-grid dd ul {
+    margin: 0;
+    padding-left: 1.1rem;
+}
+.work-grid dd li {
+    margin: 0.15rem 0;
+}
+@media (min-width: 761px) {
+    .work-grid h3 {
+        min-height: 2.4em;
+    }
+}
+.work-grid .doc {
+    border: 0;
+    background: none;
+    padding: 0;
+    color: #126e62;
+    text-decoration: underline;
+    text-align: left;
+    cursor: pointer;
+}
+
+.work-grid .out-label {
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-top: 0.35rem;
 }

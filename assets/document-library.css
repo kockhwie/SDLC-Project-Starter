@@ -1,0 +1,179 @@
+.document-library {
+    padding: var(--pad);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+.library-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-5);
+}
+.library-heading h2,
+.library-heading p {
+    margin-bottom: 0;
+}
+.library-heading p {
+    color: var(--muted);
+    margin-top: var(--space-1);
+}
+.library-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, .72fr);
+    gap: var(--space-4);
+    align-items: end;
+}
+.library-set {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.library-set legend,
+.library-search label,
+.library-label {
+    display: block;
+    margin-bottom: var(--space-2);
+    color: var(--ink);
+    font-weight: 650;
+}
+.library-set-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+.library-set-options button,
+.library-phases button {
+    min-height: 2.75rem;
+    padding: .55rem .9rem;
+    border: 1px solid var(--line);
+    border-radius: .35rem;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+}
+.library-set-options button[aria-pressed="true"] {
+    border-color: var(--accent-dark);
+    background: var(--accent-dark);
+    color: #fff;
+}
+.library-search input {
+    display: block;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: .55rem .8rem;
+    border: 1px solid var(--line);
+    border-radius: .35rem;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+}
+.library-phase-wrap {
+    margin-top: var(--space-4);
+}
+.library-phases {
+    display: flex;
+    gap: var(--space-2);
+    overflow-x: auto;
+    padding: 0 0 var(--space-2);
+    scrollbar-width: thin;
+}
+.library-phases button {
+    flex: 0 0 auto;
+}
+.library-phases button[aria-pressed="true"] {
+    border-color: var(--navy);
+    background: var(--navy);
+    color: #fff;
+}
+.library-count {
+    margin: var(--space-3) 0 var(--space-2);
+    color: var(--muted);
+    font-size: .9rem;
+}
+.document-index {
+    border-top: 1px solid var(--line);
+}
+.document-index-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-3) var(--space-5);
+    align-items: center;
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--line);
+}
+.document-index-row h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.35;
+}
+.document-index-row p {
+    margin: .2rem 0 0;
+    color: var(--muted);
+    font-size: .92rem;
+    line-height: 1.45;
+}
+.document-index-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-2);
+}
+.document-phase,
+.document-set-tag {
+    display: inline-block;
+    padding: .18rem .5rem;
+    border: 1px solid var(--line);
+    border-radius: .25rem;
+    color: var(--ink);
+    background: var(--paper);
+    font-size: .78rem;
+    font-weight: 650;
+    line-height: 1.35;
+    white-space: nowrap;
+}
+.document-phase.phase-1 { color: var(--phase-1-ink); background: var(--phase-1-soft); border-color: var(--phase-1-line); }
+.document-phase.phase-2 { color: var(--phase-2-ink); background: var(--phase-2-soft); border-color: var(--phase-2-line); }
+.document-phase.phase-3 { color: var(--phase-3-ink); background: var(--phase-3-soft); border-color: var(--phase-3-line); }
+.document-phase.phase-4 { color: var(--phase-4-ink); background: var(--phase-4-soft); border-color: var(--phase-4-line); }
+.document-phase.phase-5 { color: var(--phase-5-ink); background: var(--phase-5-soft); border-color: var(--phase-5-line); }
+.document-set-tag.core {
+    border-color: var(--accent);
+    color: var(--accent-dark);
+    background: var(--soft);
+}
+.document-empty {
+    margin: 0;
+    padding: var(--space-5) 0;
+    color: var(--muted);
+}
+.library-set-options button:focus-visible,
+.library-phases button:focus-visible,
+.library-search input:focus-visible,
+.library-heading a:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+}
+@media (max-width: 760px) {
+    .library-heading {
+        display: block;
+    }
+    .library-heading > a {
+        display: inline-block;
+        margin-top: var(--space-3);
+    }
+    .library-controls {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-3);
+    }
+    .document-index-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-2);
+    }
+    .document-index-tags {
+        justify-content: flex-start;
+    }
+}

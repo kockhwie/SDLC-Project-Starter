@@ -109,7 +109,7 @@ a:hover {
     margin-bottom: 0.7rem;
 }
 .callout {
-    border-left: 4px solid var(--gold);
+    border: 1px solid var(--line);
     background: #fff;
     padding: 1.35rem 1.5rem;
     max-width: 28rem;
@@ -128,7 +128,7 @@ a:hover {
     line-height: 1.45;
 }
 .section-heading {
-    margin: 0 0 1rem;
+    margin: 0 0 var(--space-4, 1rem);
 }
 .section-heading a {
     font-weight: 650;
@@ -141,7 +141,7 @@ a:hover {
     border-radius: 0.35rem;
 }
 .info-card {
-    border-top: 3px solid var(--accent);
+    border-top: 1px solid var(--line);
 }
 .info-card p,
 .panel p {
@@ -153,14 +153,14 @@ a:hover {
 .phase-strip {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 0.5rem;
-    margin-top: 1.3rem;
+    gap: var(--space-2, 0.5rem);
+    margin-top: var(--space-4, 1rem);
 }
 .phase-strip a {
     display: flex;
     align-items: center;
     min-height: 3.5rem;
-    padding: 0.65rem;
+    padding: var(--space-2, 0.5rem);
     background: var(--soft);
     border: 1px solid #c9dfda;
     text-decoration: none;
@@ -194,11 +194,11 @@ a:hover {
 .closing-band {
     background: #e6efec;
     border: 1px solid #c7d9d4;
-    padding: 1.4rem 1.6rem;
+    padding: var(--pad, 1.25rem);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
+    gap: var(--space-4, 1rem);
 }
 .closing-band h2 {
     font-size: 1.55rem;
@@ -227,7 +227,7 @@ a:hover {
     margin: 2.5rem 0;
 }
 .content-panel {
-    border-left: 3px solid var(--accent);
+    border: 1px solid var(--line);
     background: #fff;
     padding: 1rem 1.2rem;
     margin: 1rem 0;
@@ -255,7 +255,7 @@ a:hover {
     box-shadow: 0 0 0 0.2rem rgba(18, 110, 98, 0.18);
 }
 .result-box {
-    border-left: 4px solid var(--accent);
+    border: 1px solid var(--line);
     background: var(--soft);
     padding: 1.25rem;
     margin-top: 1.5rem;
@@ -296,7 +296,7 @@ a:hover {
     margin-bottom: 0.65rem;
 }
 .term-row {
-    padding: 1rem 0;
+    padding: var(--space-4, 1rem) 0;
     border-bottom: 1px solid var(--line);
 }
 .term-row h3 {
@@ -568,8 +568,15 @@ h1,
 /* One set of spacing and corner rules for all pages */
 :root {
     --radius: 0.5rem;
-    --pad: 1.25rem;
-    --gap: 2rem;
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --pad: var(--space-5);
+    --gap: var(--space-6);
 }
 
 /* Same top spacing and title size */
@@ -599,7 +606,30 @@ body main .content-section {
     margin: var(--gap) 0;
 }
 body main .mb-5 {
-    margin-bottom: var(--gap) !important;
+    margin-bottom: var(--space-5) !important;
+}
+body main .mb-4 {
+    margin-bottom: var(--space-5) !important;
+}
+body main .mt-4,
+body main .mt-5 {
+    margin-top: var(--space-5) !important;
+}
+body main .row {
+    --bs-gutter-x: var(--space-4);
+    --bs-gutter-y: var(--space-4);
+}
+body main h2 {
+    font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+    line-height: 1.22;
+}
+body main h3 {
+    font-size: 1.2rem;
+    line-height: 1.25;
+}
+body main h4 {
+    font-size: 1rem;
+    line-height: 1.35;
 }
 
 /* Same corners */
@@ -753,7 +783,7 @@ body .work-grid article {
 :is(#understand, #define, #design, #build, #release) .phase-card {
     background: var(--bg);
     border-color: var(--bd);
-    border-left: 4px solid var(--c);
+    border: 1px solid var(--bd);
 }
 :is(#understand, #define, #design, #build, #release) :is(.phase-number, h2) {
     color: var(--tx);
