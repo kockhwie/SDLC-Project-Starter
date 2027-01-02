@@ -12,7 +12,7 @@
 
 ## Approved scope
 - Responsive multi-page static dashboard using Bootstrap 5.3.3 from jsDelivr. Internet access is currently required for Bootstrap styling and interactive navigation.
-- Dashboard destinations: overview, approach helper, AI-assisted project playbook, five phases, documents, decisions/discussions and release notes.
+- Dashboard destinations: overview, approach helper with linked detailed terminology guides, AI-assisted project playbook, five phases, documents, decisions/discussions and release notes.
 - Role-by-phase guide and document templates are integrated in `roles-and-templates.html`; `universal-sdlc-field-guide.html` redirects to the renamed page.
 - Five phases, M1 to M5 (see `docs/decisions/DEC-001-five-phases.md`).
 - Role selection, search, team map, documents with templates, terms, small-project set including HLD (see `docs/decisions/DEC-002-small-set.md`).

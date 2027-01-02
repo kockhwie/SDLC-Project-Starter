@@ -1,0 +1,17 @@
+.term-hero{padding:2rem 0 1.5rem;border-bottom:1px solid var(--line);margin-bottom:1.5rem}
+.term-hero h1{max-width:22ch;font-size:clamp(2.2rem,5vw,3.7rem)}
+.term-hero .lead{max-width:68ch}
+.term-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.term-card{background:#fff;border:1px solid var(--line);padding:1.25rem;border-radius:.35rem}
+.term-card h2,.term-card h3{font-size:1.3rem}
+.term-card p:last-child,.term-card ul:last-child{margin-bottom:0}
+.term-diagram{display:flex;align-items:stretch;gap:.55rem;overflow-x:auto;padding:.5rem 0 1rem}
+.term-node{min-width:8rem;flex:1;background:var(--soft);border:1px solid #c9dfda;padding:.7rem;text-align:center;font-weight:700;border-radius:.25rem}
+.term-arrow{align-self:center;color:var(--muted);font-size:1.3rem}
+.memory-line{background:#e9eff4;border:1px solid #cbd8e1;padding:1rem 1.2rem}
+.term-section{margin:2rem 0}
+.term-section h2{font-size:clamp(1.55rem,3vw,2.2rem)}
+.term-table{--bs-table-bg:#fff;--bs-table-border-color:var(--line);vertical-align:top}
+.term-table th{color:var(--accent-dark)}
+.term-table td{min-width:10rem}
+@media(max-width:700px){.term-grid{grid-template-columns:1fr}.term-hero{padding-top:1.4rem}.term-card{padding:1rem}}
