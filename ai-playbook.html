@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI-assisted project playbook · Project Delivery Guide</title>
+  <meta name="description" content="A practical, tool-agnostic roadmap for using AI through project discovery, definition, design, build and release.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="assets/guide.css" rel="stylesheet">
+  <style>
+    .prompt-box{background:#f3f6f5;border:1px solid var(--line);padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);font: .92rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;border-radius:.25rem}
+    .phase-card{scroll-margin-top:6rem}
+    .phase-card h2{font-size:clamp(1.55rem,2.5vw,2rem)}
+    .gate{background:var(--soft);padding:1rem 1.15rem;border:1px solid #c9dfda}
+    .mini-label{color:var(--accent-dark);font-size:.78rem;font-weight:750;letter-spacing:.06em;text-transform:uppercase}
+    .tool-card{height:100%}
+    @media(max-width:575.98px){.prompt-box{font-size:.82rem;padding:.8rem}.panel{padding:1.1rem}}
+  </style>
+</head>
+<body><a class="skip-link" href="#main">Skip to content</a>
+  <script src="assets/nav.js"></script>
+  <main id="main" class="container-xl">
+    <header class="page-heading">
+      <p class="eyebrow">A practical companion for PMs and product owners</p>
+      <h1>Use AI through the project, with people in charge.</h1>
+      <p class="lead">Use an assistant to turn uncertainty into reviewable work: clarify the problem, challenge the idea, shape requirements, prepare design, help implement approved slices, and check release readiness.</p>
+      <p class="mb-0"><strong>Start here:</strong> choose any assistant—or none. The five phases and human approval points stay the same.</p>
+    </header>
+
+    <section class="panel mb-4" aria-labelledby="guardrails-title">
+      <p class="eyebrow">Before the first prompt</p><h2 id="guardrails-title">Set the working rules once</h2>
+      <div class="row g-4">
+        <div class="col-lg-7"><ul class="mb-0">
+          <li>Tell AI which project files are authoritative and ask it to read them before drafting or editing.</li>
+          <li>Keep <strong>Confirmed, Assumption, Unknown, Proposed,</strong> and <strong>Approved</strong> visibly distinct. AI must not promote an assumption into a decision.</li>
+          <li>Ask for evidence, alternatives, risks, and unresolved questions. “Looks good” is not validation.</li>
+          <li>Use current, dated sources for market claims. Treat model memory as ideas to investigate, never proof that a product exists, does not exist, or has demand.</li>
+          <li>Only use a tool approved for the information you provide. Do not paste credentials, personal data, client-confidential material, or secrets into an unapproved service.</li>
+          <li>A human owns user contact, product decisions, approvals, and release authorization.</li>
+        </ul></div>
+        <div class="col-lg-5"><p class="mini-label">Reusable context prompt</p>
+          <div class="prompt-box" id="context-prompt">You are assisting our project team. First read the project protocol, current project state, approved decisions, and relevant existing files. Summarize what is Confirmed, Assumed, Unknown, Proposed, and Approved. Follow the repository instructions. Do not invent facts, requirements, user evidence, market research, approvals, or test results. Ask one focused question at a time when an answer changes the work. Keep recommendations within approved scope; identify any scope, business-rule, data, security, legal, cost, or operational decision for a human owner. Before editing files, explain the proposed change and affected files. After work, report exactly what changed and what you actually checked.</div>
+          <button class="btn btn-outline-secondary btn-sm mt-2 copy-prompt" type="button" data-copy="context-prompt">Copy context prompt</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-5" aria-labelledby="tool-choice-title">
+      <div class="section-heading"><p class="eyebrow">Pick a working setup</p><h2 id="tool-choice-title">The tool is not the method</h2></div>
+      <div class="row g-3">
+        <div class="col-md-4"><article class="info-card tool-card"><h3>Chat assistant</h3><p>Useful for discovery questions, organizing notes, drafting documents, reviewing decisions, and creating a research plan. Bring approved context into the conversation.</p></article></div>
+        <div class="col-md-4"><article class="info-card tool-card"><h3>IDE assistant</h3><p>Useful when work needs repository context or code changes. Have it inspect the repo instructions, current state, and relevant code before proposing a bounded change.</p></article></div>
+        <div class="col-md-4"><article class="info-card tool-card"><h3>Several assistants—or none</h3><p>If using several, appoint one coordinator, give each a non-overlapping task, and have one person integrate and verify. These prompts also work as team checklists without AI.</p></article></div>
+      </div>
+      <p class="mt-3 mb-0">Antigravity, Claude Code, Codex, or another tool can support different parts of the work. Choose based on approved data handling, repository fit, team skill, cost, and the task. Chat, IDE agents, Scrum, and Kanban describe different things; none replaces the project lifecycle.</p>
+    </section>
+
+    <section class="mb-5" aria-labelledby="roadmap-title">
+      <div class="section-heading"><p class="eyebrow">Use this at each phase start</p><h2 id="roadmap-title">The M1–M5 AI roadmap</h2><p>Run the phase prompt before substantial work. Review its output with the named decision owner before treating anything as approved.</p></div>
+
+      <article class="panel phase-card mb-3" id="m1">
+        <p class="eyebrow">M1 · Understand · Before go/no-go</p><h2>Turn the idea into a problem worth investigating</h2>
+        <div class="row g-4"><div class="col-lg-7"><p><strong>Do first:</strong> unload the rough idea, who you think has the problem, what they do today, and what outcome might improve. Do not start by asking AI to write a feature list.</p><p><strong>Produce:</strong> problem statement, target user and context, current journey/workaround, desired outcome and measure, constraints, assumptions, unknowns, risks, and a short validation plan. Separate observed user evidence from your interpretation.</p><p><strong>Human check:</strong> speak with representative users or people close to the work where possible. A polished AI summary is not customer evidence.</p></div><div class="col-lg-5"><div class="gate"><strong>M1 gate · Client/sponsor</strong><br>Decide go/no-go with the problem, outcome, budget range, and material risks visible.</div></div></div>
+        <details class="mt-3"><summary><strong>Must-do prompt · idea discovery</strong></summary><div class="prompt-box mt-3" id="m1-prompt">I have an early software idea. Help me understand the problem before proposing a solution. Ask one focused question at a time. Start with who experiences the problem, when it happens, what they do today, what it costs or prevents, and what outcome they need. Then organize my answers into: Confirmed evidence, Assumptions, Unknowns, Proposed problem statement, target users and context, current journey/workarounds, desired outcome and measurable signals, constraints, risks, and questions that could change the idea. Identify missing perspectives and accessibility or operational needs. Do not invent user quotes, demand, market facts, or requirements. Do not produce a feature backlog until we have a reviewable problem statement. End with the smallest practical user-research/validation plan and what evidence would support or weaken the idea.</div><button class="btn btn-outline-secondary btn-sm mt-2 copy-prompt" type="button" data-copy="m1-prompt">Copy prompt</button></details>
+        <details class="mt-3"><summary><strong>Must-do prompt · market and alternatives check</strong></summary><div class="prompt-box mt-3" id="market-prompt">Research alternatives for this user problem and target segment: [paste reviewed problem statement and segment]. Search current, credible public sources and provide source links, publisher, and access date for each material claim. Include direct products, adjacent products, manual workarounds, open-source options, and doing nothing. For each, compare target user, job served, key workflow, price/model if verifiable, limitations, and evidence confidence. Separate verified facts from inference and unknowns. Look for evidence of demand and dissatisfaction, not just feature overlap. Do not claim the idea is unique or that a market gap exists from missing search results. Finish with questions for user interviews and a falsifiable opportunity hypothesis: which users, what unmet need, why current alternatives fail for them, and what evidence would disprove our case.</div><button class="btn btn-outline-secondary btn-sm mt-2 copy-prompt" type="button" data-copy="market-prompt">Copy prompt</button><p class="small mt-2 mb-0">This is an investigation aid, not a “build/don’t build” verdict. Validate the strongest findings independently and with intended users.</p></details>
+      </article>
+
+      <article class="panel phase-card mb-3" id="m2">
+        <p class="eyebrow">M2 · Define · Before scope sign-off</p><h2>Translate the approved problem into testable commitments</h2>
+        <div class="row g-4"><div class="col-lg-7"><p><strong>Do first:</strong> provide the approved M1 problem and evidence. Ask AI to challenge completeness before drafting SOW and SRS/FSD content.</p><p><strong>Produce:</strong> user journeys, functional behavior, business rules, acceptance criteria, in/out of scope, dependencies, data and integration needs, and relevant non-functional requirements. Map each feature to a user need and outcome; mark unvalidated or duplicate ideas for review.</p><p><strong>Human check:</strong> confirm wording with users/client and verify acceptance criteria are observable. Do not let AI invent business rules.</p></div><div class="col-lg-5"><div class="gate"><strong>M2 gate · Client</strong><br>Sign the scope baseline. After M2, a scope change needs a client-approved Change Request before changed work starts.</div></div></div>
+        <details class="mt-3"><summary><strong>Must-do prompt · requirements and scope</strong></summary><div class="prompt-box mt-3" id="m2-prompt">Using only the approved M1 materials and decisions below, review the proposed scope. First identify contradictions, missing user journeys, unclear terms, edge cases, permissions, error/empty states, accessibility, data handling, integrations, operational needs, and testability gaps. Label every point Confirmed, Assumption, Unknown, or Proposed. Then draft SOW and SRS/FSD sections: goals, users, in-scope, out-of-scope, journeys, functional requirements, business rules, acceptance criteria, dependencies, constraints, and relevant non-functional requirements. Trace each proposed feature to a user problem and outcome. Flag features without evidence, likely duplicates, and questions requiring client/user input. Do not invent business rules or silently broaden scope. Show changes from the approved baseline separately; do not mark anything signed or approved.</div><button class="btn btn-outline-secondary btn-sm mt-2 copy-prompt" type="button" data-copy="m2-prompt">Copy prompt</button></details>
+      </article>
+
+      <article class="panel phase-card mb-3" id="m3">
+        <p class="eyebrow">M3 · Design · Before ready-to-build</p><h2>Resolve the design questions that could make build unsafe or wasteful</h2>
+        <div class="row g-4"><div class="col-lg-7"><p><strong>Do first:</strong> give the assistant the signed scope and ask it to identify design decisions and risks. Use prototypes to learn about uncertain workflows or technical feasibility.</p><p><strong>Produce:</strong> screen states and user flows, HLD interfaces and module logic, data model/ERD where relevant, ADRs for material choices, security/privacy considerations, and a verification plan linked to acceptance criteria.</p><p><strong>Human check:</strong> review usability with users, and have accountable technical/security/data owners review decisions in their areas.</p></div><div class="col-lg-5"><div class="gate"><strong>M3 gate · Tech Lead</strong><br>Confirm the design, dependencies, and verification approach are ready to build. Record unresolved risks and owners.</div></div></div>
+        <details class="mt-3"><summary><strong>Must-do prompt · design readiness</strong></summary><div class="prompt-box mt-3" id="m3-prompt">Review this approved scope and current design. Do not expand scope. Map each requirement and acceptance criterion to a user flow, screen/state, interface/module, data involved, and verification method. Identify missing states (loading, empty, error, permission denied, recovery), accessibility issues, security/privacy concerns, integration and migration risks, operational requirements, and assumptions. Propose a small set of design options for unresolved material decisions with tradeoffs and a recommended experiment where useful. Draft HLD sections for interfaces and module logic, relevant data design, ADR candidates, and a test/verification outline. Mark facts vs assumptions vs proposals, name the human decision owner for material choices, and list blockers for ready-to-build. Do not claim approval.</div><button class="btn btn-outline-secondary btn-sm mt-2 copy-prompt" type="button" data-copy="m3-prompt">Copy prompt</button></details>
+      </article>
+
+      <article class="panel phase-card mb-3" id="m4">
+        <p class="eyebrow">M4 · Build · Before each implementation slice</p><h2>Give coding agents a bounded, traceable task</h2>
+        <div class="row g-4"><div class="col-lg-7"><p><strong>Do first:</strong> point the IDE assistant to repo instructions, approved requirements, design decisions, and acceptance criteria. Request inspection and a plan before edits.</p><p><strong>Produce:</strong> small changes linked to requirements, appropriate tests, reviewable diffs, and an honest report of what was and was not checked. Keep generated code, dependencies, and test results under human review.</p><p><strong>Human check:</strong> review behavior, security, data changes, accessibility, and test evidence. If work reveals a scope change after M2, pause that changed work for client-approved CR.</p></div><div class="col-lg-5"><div class="gate"><strong>M4 gate · Client acceptance</strong><br>Present test results, known defects, and UAT outcomes. AI cannot accept the product for the client.</div></div></div>
+        <details class="mt-3"><summary><strong>Must-do prompt · IDE change</strong></summary><div class="prompt-box mt-3" id="m4-prompt">Read the repository guidance, project state, approved requirements, relevant design decisions, and existing implementation before changing code. Task: [one bounded slice]. Linked requirement/acceptance criteria: [IDs or exact text]. First inspect and report the files and behavior involved, a minimal implementation plan, risks, and checks you will run. Wait for my review of that plan before editing. Keep the change within approved scope. Do not alter unrelated files, add dependencies, change data/business rules, or weaken security without surfacing the decision and owner. Implement the slice, run only the relevant checks available, and report changed files, requirement mapping, exact commands/checks and results, limitations, and any scope/design questions. Never claim a check passed if you did not run it.</div><button class="btn btn-outline-secondary btn-sm mt-2 copy-prompt" type="button" data-copy="m4-prompt">Copy prompt</button></details>
+      </article>
+
+      <article class="panel phase-card mb-3" id="m5">
+        <p class="eyebrow">M5 · Release · Before go-live</p><h2>Make launch, recovery, and ownership explicit</h2>
+        <div class="row g-4"><div class="col-lg-7"><p><strong>Do first:</strong> gather the approved release scope, UAT evidence, known defects, deployment plan, and named operational owners.</p><p><strong>Produce:</strong> release notes, deployment steps, migration and rollback/restore plan, monitoring and alert ownership, support/handover details, and a list of open risks and accepted limitations.</p><p><strong>Human check:</strong> confirm recovery steps are practicable and owners are available. A generated checklist is not evidence that a rehearsal happened.</p></div><div class="col-lg-5"><div class="gate"><strong>M5 gate · Client or named release owner</strong><br>Make and record the go-live decision. Confirm support and recovery responsibility.</div></div></div>
+        <details class="mt-3"><summary><strong>Must-do prompt · release readiness</strong></summary><div class="prompt-box mt-3" id="m5-prompt">Review the approved release scope, UAT results, test evidence, defect list, deployment notes, and operations plan. Build a release-readiness checklist covering requirement/acceptance coverage, unresolved defects and impact, data migration and backup, deployment sequence, rollback and restore, monitoring/alerts, access/security, support ownership, user communication, and post-release verification. For every item label Evidence provided, Missing evidence, Risk/impact, and Owner. Distinguish a written plan from a successfully rehearsed or verified procedure. Identify release blockers and options; do not decide go-live or claim approval. End with the exact evidence and human decisions the named release owner needs to make.</div><button class="btn btn-outline-secondary btn-sm mt-2 copy-prompt" type="button" data-copy="m5-prompt">Copy prompt</button></details>
+      </article>
+    </section>
+
+    <section class="panel mb-5" aria-labelledby="coordination-title"><p class="eyebrow">When multiple IDE agents are involved</p><h2 id="coordination-title">Coordinate work so review stays possible</h2>
+      <ol class="mb-0"><li>Name one human owner who holds the approved scope and integrates the result.</li><li>Give each agent a distinct deliverable and file boundary; have agents report findings before overlapping edits.</li><li>Share one current source of truth for requirements, decisions, and project state. Do not let parallel summaries become competing specifications.</li><li>Review the combined diff, run the chosen checks, and reconcile conflicts yourself. An agent’s claim is not verification.</li><li>Stop and ask for a decision when an agent discovers a scope, business-rule, architecture, data, security, legal, cost, or operational tradeoff.</li></ol>
+    </section>
+    <div class="closing-band mb-5"><div><h2>Keep the lifecycle and approvals visible.</h2><p class="mb-0">Use the phase guide for gates, the document library for evidence, and this playbook for AI-assisted work.</p></div><div class="d-flex flex-wrap gap-2"><a class="btn btn-primary" href="phases.html">Five phases</a><a class="btn btn-outline-secondary" href="documents.html">Documents</a></div></div>
+  </main>
+  <footer class="site-footer"><div class="container-xl d-flex flex-wrap justify-content-between gap-2"><span>Software Project Delivery Guide</span><span>AI supports the work; people own the decisions · <a href="releases.html">Build notes</a></span></div></footer>
+  <script>
+    document.querySelectorAll('.copy-prompt').forEach(button => button.addEventListener('click', async () => {
+      const prompt = document.getElementById(button.dataset.copy)?.textContent || '';
+      try { await navigator.clipboard.writeText(prompt); button.textContent = 'Copied'; }
+      catch { button.textContent = 'Select and copy the prompt'; }
+      window.setTimeout(() => { button.textContent = button.dataset.copy === 'context-prompt' ? 'Copy context prompt' : button.dataset.copy === 'market-prompt' ? 'Copy prompt' : 'Copy prompt'; }, 1800);
+    }));
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body></html>

@@ -2,6 +2,7 @@
   const links = [
     ['index.html', 'Overview'],
     ['approach.html', 'Choose an approach'],
+    ['ai-playbook.html', 'AI playbook'],
     ['phases.html', 'Five phases'],
     ['documents.html', 'Documents'],
     ['discussions.html', 'Decisions &amp; discussions'],

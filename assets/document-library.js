@@ -49,6 +49,23 @@ const documentLibrary = [
 ];
 
 const documentPhaseNames = { 1: "Understand", 2: "Define", 3: "Design", 4: "Build", 5: "Release" };
+const documentTemplateKeys = {
+  "SOW (Statement of Work)": "SOW",
+  "BRD (Business Requirements Document)": "BRD",
+  "SRS (Software Requirements Specification) / FSD (Functional Specification Document)": "SRS / FSD",
+  "RTM (Requirements Traceability Matrix)": "RTM",
+  "HLD (High Level Design)": "HLD",
+  "ADR (Architecture Decision Record)": "ADR",
+  "ERD (Entity Relationship Diagram)": "ERD",
+  "Sitemap (Information Architecture)": "Sitemap",
+  "Design Review Record (PDR)": "Design Review Record",
+  "LLD (Low Level Design)": "LLD",
+  "CR (Change Request)": "CR",
+  "README (setup guide)": "README",
+  "UAT (User Acceptance Testing) Scenarios": "UAT Scenarios",
+  "UAT (User Acceptance Testing) Sign-off": "UAT Sign-off"
+};
+const templateKeyFor = name => documentTemplateKeys[name] || name;
 let documentSet = "small";
 let documentPhase = 0;
 const documentResults = document.getElementById("document-results");
@@ -65,7 +82,7 @@ function renderDocumentLibrary() {
 
   documentCount.textContent = `${matches.length} ${matches.length === 1 ? "document" : "documents"} · ${documentSet === "small" ? "small project set" : "full set"}${documentPhase ? ` · M${documentPhase} ${documentPhaseNames[documentPhase]}` : ""}`;
   documentResults.innerHTML = matches.length
-    ? matches.map(item => `<article class="document-index-row"><div><h3>${item.name}</h3><p>${item.purpose}</p></div><div class="document-index-tags"><span class="document-phase phase-${item.phase}">M${item.phase} · ${documentPhaseNames[item.phase]}</span><span class="document-set-tag ${item.small ? "core" : "extra"}">${item.small ? "Small set" : "Add when needed"}</span></div></article>`).join("")
+    ? matches.map(item => `<article class="document-index-row"><div><h3>${item.name}</h3><p>${item.purpose}</p></div><div class="document-index-tags"><span class="document-phase phase-${item.phase}">M${item.phase} · ${documentPhaseNames[item.phase]}</span><span class="document-set-tag ${item.small ? "core" : "extra"}">${item.small ? "Small set" : "Add when needed"}</span><a class="document-template-link" href="roles-and-templates.html?doc=${encodeURIComponent(templateKeyFor(item.name))}" aria-label="Get ${item.name} template in Word or Markdown">Get template</a></div></article>`).join("")
     : `<p class="document-empty">No documents match these filters. Choose another phase or clear the search.</p>`;
 }
 

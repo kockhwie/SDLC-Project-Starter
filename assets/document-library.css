@@ -145,6 +145,19 @@
     color: var(--accent-dark);
     background: var(--soft);
 }
+.document-template-link {
+    display: inline-block;
+    align-self: center;
+    color: var(--accent-dark);
+    font-size: .88rem;
+    font-weight: 700;
+    text-decoration: underline;
+    white-space: nowrap;
+}
+.document-template-link:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+}
 .document-empty {
     margin: 0;
     padding: var(--space-5) 0;
